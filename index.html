@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lendas da La Liga - Top Histórico</title>
+  <style>
+    :root {
+      --primary-color: #111827;
+      --accent-color: #e11d48;
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-color: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    button:hover, button.active {
+      background-color: var(--accent-color);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    .pos {
+      font-weight: bold;
+      width: 60px;
+    }
+
+    .stat {
+      font-weight: bold;
+      color: var(--accent-color);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>História da La Liga</h1>
+    <p>Os maiores artilheiros e garçons da história do futebol espanhol</p>
+  </header>
+
+  <div class="nav-buttons">
+    <button id="btn-gols" class="active" onclick="mostrarTabela('gols')">Top Artilheiros</button>
+    <button id="btn-assists" onclick="mostrarTabela('assists')">Top Assistentes</button>
+  </div>
+
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Jogador</th>
+          <th>Clubes Principais</th>
+          <th id="stat-header">Gols</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-corpo">
+        <!-- Dados inseridos via JavaScript -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Exemplo de estrutura de dados (adicione os 100 jogadores em cada lista)
+    const artilheiros = [
+      { pos: 1, nome: "Lionel Messi", clube: "Barcelona", stat: 474 },
+      { pos: 2, nome: "Cristiano Ronaldo", clube: "Real Madrid", stat: 311 },
+      { pos: 3, nome: "Telmo Zarra", clube: "Athletic Bilbao", stat: 251 },
+      { pos: 4, nome: "Karim Benzema", clube: "Real Madrid", stat: 238 },
+      { pos: 5, nome: "Hugo Sánchez", clube: "Real Madrid, Atlético de Madrid", stat: 234 }
+    ];
+
+    const assistentes = [
+      { pos: 1, nome: "Lionel Messi", clube: "Barcelona", stat: 192 },
+      { pos: 2, nome: "Xavi Hernández", clube: "Barcelona", stat: 129 },
+      { pos: 3, nome: "Karim Benzema", clube: "Real Madrid", stat: 119 },
+      { pos: 4, nome: "Cristiano Ronaldo", clube: "Real Madrid", stat: 95 },
+      { pos: 5, nome: "Luís Figo", clube: "Barcelona, Real Madrid", stat: 89 }
+    ];
+
+    function carregarTabela(dados, tipoStat) {
+      const corpo = document.getElementById('tabela-corpo');
+      document.getElementById('stat-header').innerText = tipoStat;
+      corpo.innerHTML = '';
+
+      dados.forEach(item => {
+        const linha = `
+          <tr>
+            <td class="pos">${item.pos}º</td>
+            <td><strong>${item.nome}</strong></td>
+            <td>${item.clube}</td>
+            <td class="stat">${item.stat}</td>
+          </tr>
+        `;
+        corpo.innerHTML += linha;
+      });
+    }
+
+    function mostrarTabela(tipo) {
+      document.getElementById('btn-gols').classList.remove('active');
+      document.getElementById('btn-assists').classList.remove('active');
+
+      if (tipo === 'gols') {
+        document.getElementById('btn-gols').classList.add('active');
+        carregarTabela(artilheiros, 'Gols');
+      } else {
+        document.getElementById('btn-assists').classList.add('active');
+        carregarTabela(assistentes, 'Assistências');
+      }
+    }
+
+    // Carrega a tabela de gols ao abrir a página
+    carregarTabela(artilheiros, 'Gols');
+  </script>
+
+</body>
+</html>
