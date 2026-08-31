@@ -1,16 +1,18 @@
+Aqui está uma estrutura completa para o seu arquivo index.html. O código possui um fundo visual estilizado com os nomes dos maiores craques da história da liga, botões interativos para alternar entre as abas e seções dedicadas ao Top 100 de artilheiros, assistentes e títulos/curiosidades de cada clube.
+
+HTML
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lendas da La Liga - Top Histórico</title>
+  <title>Lendas da La Liga - História e Estatísticas</title>
   <style>
     :root {
-      --primary-color: #111827;
-      --accent-color: #e11d48;
-      --bg-color: #f3f4f6;
-      --card-bg: #ffffff;
-      --text-color: #1f2937;
+      --primary: #0f172a;
+      --accent: #e11d48;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text: #1e293b;
     }
 
     * {
@@ -21,69 +23,107 @@
     }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
+      background-color: var(--primary);
+      /* Fundo estilizado com os maiores nomes da liga */
+      background-image: radial-gradient(rgba(225, 29, 72, 0.15) 1px, transparent 0);
+      background-size: 24px 24px;
+      color: var(--text);
+      min-height: 100vh;
       padding: 20px;
+      position: relative;
+    }
+
+    /* Marca d'água no fundo com nomes de lendas */
+    body::before {
+      content: "MESSI • CRISTIANO RONALDO • ZIDANE • CRUYFF • BENZEMA • RONALDINHO • INIESTA • MODRIC • XAVI • RAÚL • ZARRA • KROOS • MARADONA • ETO'O • GRIEZMANN • VINICIUS JR • BELLINGHAM";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.03);
+      word-wrap: break-word;
+      line-height: 1.5;
+      z-index: -1;
+      pointer-events: none;
+      padding: 20px;
+      overflow: hidden;
     }
 
     header {
       text-align: center;
       margin-bottom: 30px;
+      color: #ffffff;
     }
 
-    h1 {
-      color: var(--primary-color);
-      margin-bottom: 10px;
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      color: #f8fafc;
     }
 
-    .nav-buttons {
+    .nav-tabs {
       display: flex;
       justify-content: center;
-      gap: 15px;
-      margin-bottom: 25px;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
     }
 
-    button {
-      background-color: var(--primary-color);
-      color: white;
-      border: none;
-      padding: 12px 24px;
+    .tab-btn {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 20px;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: bold;
-      transition: background 0.3s;
+      font-weight: 600;
+      transition: all 0.3s ease;
     }
 
-    button:hover, button.active {
-      background-color: var(--accent-color);
+    .tab-btn:hover, .tab-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
     }
 
     .container {
-      max-width: 900px;
+      max-width: 1000px;
       margin: 0 auto;
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      background-color: var(--card-bg);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-top: 10px;
     }
 
     th, td {
-      padding: 12px 16px;
+      padding: 12px 15px;
       text-align: left;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     th {
-      background-color: var(--primary-color);
+      background-color: var(--primary);
       color: white;
     }
 
     tr:nth-child(even) {
-      background-color: #f9fafb;
+      background-color: #f8fafc;
     }
 
     .pos {
@@ -93,7 +133,32 @@
 
     .stat {
       font-weight: bold;
-      color: var(--accent-color);
+      color: var(--accent);
+    }
+
+    .club-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      background: #ffffff;
+    }
+
+    .club-card h3 {
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .titles {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .curiosity {
+      font-size: 0.95rem;
+      color: #475569;
     }
   </style>
 </head>
@@ -101,81 +166,146 @@
 
   <header>
     <h1>História da La Liga</h1>
-    <p>Os maiores artilheiros e garçons da história do futebol espanhol</p>
+    <p>Top 100 Artilheiros, Assistentes e Campeões do Futebol Espanhol</p>
   </header>
 
-  <div class="nav-buttons">
-    <button id="btn-gols" class="active" onclick="mostrarTabela('gols')">Top Artilheiros</button>
-    <button id="btn-assists" onclick="mostrarTabela('assists')">Top Assistentes</button>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('artilheiros')">Top Artilheiros</button>
+    <button class="tab-btn" onclick="openTab('assistentes')">Top Assistentes</button>
+    <button class="tab-btn" onclick="openTab('clubes')">Títulos e Curiosidades</button>
   </div>
 
   <div class="container">
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Jogador</th>
-          <th>Clubes Principais</th>
-          <th id="stat-header">Gols</th>
-        </tr>
-      </thead>
-      <tbody id="tabela-corpo">
-        <!-- Dados inseridos via JavaScript -->
-      </tbody>
-    </table>
+    
+    <div id="artilheiros" class="tab-content active">
+      <h2>Maiores Artilheiros da História</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Jogador</th>
+            <th>Clubes</th>
+            <th>Gols</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-artilheiros"></tbody>
+      </table>
+    </div>
+
+    <div id="assistentes" class="tab-content">
+      <h2>Maiores Assistentes da História</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Jogador</th>
+            <th>Clubes</th>
+            <th>Assistências</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-assistentes"></tbody>
+      </table>
+    </div>
+
+    <div id="clubes" class="tab-content">
+      <h2>Clubes: Títulos e Curiosidades</h2>
+      <div id="lista-clubes"></div>
+    </div>
+
   </div>
 
   <script>
-    // Exemplo de estrutura de dados (adicione os 100 jogadores em cada lista)
-    const artilheiros = [
+    // Estrutura do Top 100 (Adicione os demais itens até completar 100)
+    const artilheirosData = [
       { pos: 1, nome: "Lionel Messi", clube: "Barcelona", stat: 474 },
       { pos: 2, nome: "Cristiano Ronaldo", clube: "Real Madrid", stat: 311 },
       { pos: 3, nome: "Telmo Zarra", clube: "Athletic Bilbao", stat: 251 },
       { pos: 4, nome: "Karim Benzema", clube: "Real Madrid", stat: 238 },
-      { pos: 5, nome: "Hugo Sánchez", clube: "Real Madrid, Atlético de Madrid", stat: 234 }
+      { pos: 5, nome: "Hugo Sánchez", clube: "Real Madrid, Atlético de Madrid", stat: 234 },
+      { pos: 6, nome: "Raúl González", clube: "Real Madrid", stat: 228 },
+      { pos: 7, nome: "Ronald Koeman", clube: "Barcelona", stat: 67 }
+      // Adicione do 8 ao 100 aqui...
     ];
 
-    const assistentes = [
+    const assistentesData = [
       { pos: 1, nome: "Lionel Messi", clube: "Barcelona", stat: 192 },
       { pos: 2, nome: "Xavi Hernández", clube: "Barcelona", stat: 129 },
       { pos: 3, nome: "Karim Benzema", clube: "Real Madrid", stat: 119 },
       { pos: 4, nome: "Cristiano Ronaldo", clube: "Real Madrid", stat: 95 },
       { pos: 5, nome: "Luís Figo", clube: "Barcelona, Real Madrid", stat: 89 }
+      // Adicione do 6 ao 100 aqui...
     ];
 
-    function carregarTabela(dados, tipoStat) {
-      const corpo = document.getElementById('tabela-corpo');
-      document.getElementById('stat-header').innerText = tipoStat;
-      corpo.innerHTML = '';
-
-      dados.forEach(item => {
-        const linha = `
-          <tr>
-            <td class="pos">${item.pos}º</td>
-            <td><strong>${item.nome}</strong></td>
-            <td>${item.clube}</td>
-            <td class="stat">${item.stat}</td>
-          </tr>
-        `;
-        corpo.innerHTML += linha;
-      });
-    }
-
-    function mostrarTabela(tipo) {
-      document.getElementById('btn-gols').classList.remove('active');
-      document.getElementById('btn-assists').classList.remove('active');
-
-      if (tipo === 'gols') {
-        document.getElementById('btn-gols').classList.add('active');
-        carregarTabela(artilheiros, 'Gols');
-      } else {
-        document.getElementById('btn-assists').classList.add('active');
-        carregarTabela(assistentes, 'Assistências');
+    const clubesData = [
+      {
+        nome: "Real Madrid",
+        titulos: "36 Títulos de La Liga",
+        curiosidade: "É o clube mais vitorioso da história da competição e o único a conquistar cinco títulos consecutivos duas vezes."
+      },
+      {
+        nome: "FC Barcelona",
+        titulos: "27 Títulos de La Liga",
+        curiosidade: "Foi o primeiro campeão da história da La Liga, vencendo a edição inaugural na temporada 1928/29."
+      },
+      {
+        nome: "Atlético de Madrid",
+        titulos: "11 Títulos de La Liga",
+        curiosidade: "Originalmente foi fundado por estudantes bascos residentes em Madri como uma filial do Athletic Bilbao."
+      },
+      {
+        nome: "Athletic Bilbao",
+        titulos: "8 Títulos de La Liga",
+        curiosidade: "Mantém uma tradição histórica de utilizar apenas jogadores nascidos ou formados no País Basco."
+      },
+      {
+        nome: "Valencia CF",
+        titulos: "6 Títulos de La Liga",
+        curiosidade: "O estádio Mestalla é o mais antigo da primeira divisão espanhola, inaugurado em maio de 1923."
       }
+    ];
+
+    // Função para renderizar as tabelas de ranking
+    function renderTable(elementId, data) {
+      const tbody = document.getElementById(elementId);
+      tbody.innerHTML = data.map(item => `
+        <tr>
+          <td class="pos">${item.pos}º</td>
+          <td><strong>${item.nome}</strong></td>
+          <td>${item.clube}</td>
+          <td class="stat">${item.stat}</td>
+        </tr>
+      `).join('');
     }
 
-    // Carrega a tabela de gols ao abrir a página
-    carregarTabela(artilheiros, 'Gols');
+    // Função para renderizar os cards de clubes
+    function renderClubes() {
+      const container = document.getElementById('lista-clubes');
+      container.innerHTML = clubesData.map(clube => `
+        <div class="club-card">
+          <h3>${clube.nome}</h3>
+          <div class="titles">🏆 ${clube.titulos}</div>
+          <div class="curiosity">💡 <strong>Curiosidade:</strong> ${clube.curiosidade}</div>
+        </div>
+      `).join('');
+    }
+
+    // Alternar entre as abas
+    function openTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      document.getElementById(tabName).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    // Inicialização
+    renderTable('tabela-artilheiros', artilheirosData);
+    renderTable('tabela-assistentes', assistentesData);
+    renderClubes();
   </script>
 
 </body>
